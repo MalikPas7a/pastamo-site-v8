@@ -603,11 +603,11 @@ html{background:#000}body{background:#000;color:var(--creme);font:400 17px/1.6 J
     // le néon, la phrase et le devis, puis les box arrivent par-dessus, sans trou
     set(L.neon, 1 - .72 * r(p, .08, .24), 1 + .06 * r(p, 0, 1));
     set(C.t0, 1 - r(p, .04, .1));
-    const fo = r(p, .1, .24) * (1 - r(p, .4, .5));
+    const fo = r(p, .08, .2) * (1 - r(p, .5, .58));
     fin.style.opacity = fo; fin.style.pointerEvents = fo > .5 ? 'auto' : 'none'; fin.inert = fo < .05;
     fin.style.transform = 'translateY(' + (1 - r(p, .1, .24)) * 14 + 'px)';
-    aube.style.opacity = ease(r(p, .46, .6));
-    if (bx) { const op = +ease(r(p, .5, .62)).toFixed(3); if (op !== lastOp) { lastOp = op; bx.style.setProperty('--op', op); bx.classList.toggle('vu', op > 0); } }
+    aube.style.opacity = ease(r(p, .5, .6));
+    if (bx) { const op = +ease(r(p, .5, .6)).toFixed(3); if (op !== lastOp) { lastOp = op; bx.style.setProperty('--op', op); bx.classList.toggle('vu', op > 0); } }
   };
   let raf = 0;
   const tick = () => { raf = 0; draw(); };
