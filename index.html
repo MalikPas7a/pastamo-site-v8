@@ -335,47 +335,72 @@ html{background:#000}body{background:#000;color:var(--creme);font:400 17px/1.6 J
   body.dock-on .wa{transform:translateY(calc(-1 * (56px + 24px)))}
 }
 @media (prefers-reduced-motion:reduce){.wa.dispo .wa-pt::after{animation:none}.wa{transition:none}}
+
+/* ——— intro « La vapeur » : vrai néon (vidéo Roméo) ——— */
+.vap{position:relative;min-height:100vh;min-height:100svh;background:#140805;color:var(--creme);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:center;overflow:hidden}
+.vap-media{position:relative;height:100%;min-height:100svh;order:2}
+.vap-txt{order:1}
+.vap-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(0);transition:filter .1s}
+.vap.on .vap-media video{animation:allume 1.8s steps(1,end) forwards}
+@keyframes allume{0%{filter:brightness(0)}18%{filter:brightness(.55)}24%{filter:brightness(.05)}34%{filter:brightness(.8)}40%{filter:brightness(.25)}52%{filter:brightness(1)}100%{filter:brightness(1)}}
+.vap-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140805 0%,rgba(20,8,5,0) 28%)}
+.vap-txt{padding:clamp(28px,6vw,96px);max-width:640px;justify-self:end;opacity:0;transform:translateY(12px);transition:opacity .9s ease .9s,transform .9s cubic-bezier(.2,.7,.2,1) .9s}
+.vap.on .vap-txt{opacity:1;transform:none}
+.vap-k{font:500 .95rem/1.3 Jost,sans-serif;color:#e9a98f;margin:0 0 18px}
+.vap h1{font:400 clamp(2.6rem,5.2vw,4.6rem)/1.02 "Instrument Serif",Georgia,serif;margin:0 0 20px;text-wrap:balance}
+.vap h1 em{color:#f2b48f}
+.vap-p{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#ead7c4;max-width:34ch;margin:0 0 28px}
+.vap-acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.vap-l{color:var(--creme);text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.vap-l:focus-visible,.vap .btn:focus-visible{outline:2px solid #f2b48f;outline-offset:3px}
+@media (max-width:820px){
+  .vap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
+  .vap-media{order:0;height:52svh;min-height:0}
+  .vap-media::after{background:linear-gradient(180deg,rgba(20,8,5,0) 70%,#140805 100%)}
+  .vap-media video{object-position:50% 42%}
+  .vap-k{display:none}
+  .vap-txt{position:relative;justify-self:stretch;padding:6px 22px calc(84px + env(safe-area-inset-bottom))}
+  .vap h1{font-size:clamp(2.4rem,11vw,3.2rem)}
+}
+@media (prefers-reduced-motion:reduce){.vap-media video,.vap.on .vap-media video{animation:none;filter:none}.vap-txt{opacity:1;transform:none;transition:none}}
+/* ——— les trois portes ——— */
+.portes{padding:clamp(56px,8vw,110px) 0 clamp(40px,6vw,80px)}
+.portes h2{font:400 clamp(2.2rem,4vw,3.4rem)/1.05 "Instrument Serif",serif;margin:0 0 28px}
+.portes-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.porte{display:flex;flex-direction:column;background:#fff8ec;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(58,22,11,.06)}
+.portes .porte img{width:100%;height:clamp(220px,22vw,300px);aspect-ratio:auto;object-fit:cover;display:block}
+.porte-c{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.porte h3{font:400 1.75rem/1.1 "Instrument Serif",serif;margin:0}
+.porte p{margin:0;color:var(--muted)}
+.porte .btn,.porte-l,.porte-b{margin-top:auto;align-self:flex-start}
+.porte-1{background:var(--brun);color:var(--creme)}.porte-1 p{color:#e2cbb6}
+.porte-l{color:var(--terra-d);font-weight:500;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.porte-b{font-size:.92rem;font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid var(--sable);color:var(--muted)}
+@media (max-width:820px){.portes-g{grid-template-columns:minmax(0,1fr)}.portes .porte img{height:56vw}}
+.boxes,.boxes.chaine:not(.no3d){margin-top:0}.boxes::before{display:none}
 </style>
 </head>
 <body>
-<h1 class="sr-only">Pasta Mo' pour les entreprises et les événements, en Suisse romande</h1>
-<section class="intro" id="intro" aria-label="L'enseigne Pasta Mo' s'allume et éclaire la pièce">
-  <div class="scene">
-    <div class="cam" id="cam">
-      <picture><source media="(orientation:portrait)" srcset="assets/accueil/v-fin.webp"><img src="assets/accueil/d-fin.webp" alt="" decoding="async"></picture>
-      <canvas id="gl" aria-hidden="true"></canvas>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tubef" x="-25%" y="-160%" width="150%" height="420%" color-interpolation-filters="sRGB">
-        <feOffset in="SourceAlpha" dx="2" dy="7"/><feGaussianBlur stdDeviation="3"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .03  0 0 0 0 0  0 0 0 1 0" result="ombre"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="28"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .33  0 0 0 0 .12  0 0 0 .55 0" result="g3"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .2  0 0 0 .9 0" result="g2"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .62  0 0 0 0 .42  0 0 0 1 0" result="g1"/>
-        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values=".5 0 0 0 .62  .5 0 0 0 .62  .5 0 0 0 .62  0 0 0 0 1"/>
-        <feBlend in="SourceGraphic" mode="multiply"/><feComposite in2="SourceAlpha" operator="in" result="verre"/>
-        <feMorphology in="SourceAlpha" operator="erode" radius="1.1"/><feGaussianBlur stdDeviation=".7"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .93  0 0 0 1 0" result="coeur"/>
-        <feMerge><feMergeNode in="ombre"/><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="verre"/><feMergeNode in="coeur"/></feMerge>
-      </filter><filter id="tubefs" x="-25%" y="-160%" width="150%" height="420%" color-interpolation-filters="sRGB">
-        <feOffset in="SourceAlpha" dx="1" dy="4"/><feGaussianBlur stdDeviation="2"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .03  0 0 0 0 0  0 0 0 1 0" result="ombre"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .33  0 0 0 0 .12  0 0 0 .55 0" result="g3"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .2  0 0 0 .9 0" result="g2"/>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="1.8"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .62  0 0 0 0 .42  0 0 0 1 0" result="g1"/>
-        <feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values=".5 0 0 0 .62  .5 0 0 0 .62  .5 0 0 0 .62  0 0 0 0 1"/>
-        <feBlend in="SourceGraphic" mode="multiply"/><feComposite in2="SourceAlpha" operator="in" result="verre"/>
-        <feMorphology in="SourceAlpha" operator="erode" radius="0.6"/><feGaussianBlur stdDeviation=".7"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .93  0 0 0 1 0" result="coeur"/>
-        <feMerge><feMergeNode in="ombre"/><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="verre"/><feMergeNode in="coeur"/></feMerge>
-      </filter></svg>
-      <div class="neon" id="neon"><span class="tube" id="tube">Fait avec cœur,</span></div>
-      <div class="neon" id="neon2"><span class="tube" id="tube2">là pour rassembler.</span></div>
-      <p class="ras" id="ras" aria-label="là pour rassembler."><b>l</b><b>à</b><b>&nbsp;</b><b>p</b><b>o</b><b>u</b><b>r</b><b>&nbsp;</b><b>r</b><b>a</b><b>s</b><b>s</b><b>e</b><b>m</b><b>b</b><b>l</b><b>e</b><b>r</b><b>.</b></p>
-      <canvas id="bulbs" aria-hidden="true"></canvas>
-      <i class="spark" id="spark" aria-hidden="true"></i>
-    </div>
-    <div class="noirci" id="noirci"></div>
-        <div class="aube" id="aube"></div>
-    <div class="blanc" id="blanc"></div>
-    <p class="indice" id="indice">Faites défiler</p>
+<header class="vap" id="intro">
+  <div class="vap-media" aria-hidden="true">
+    <video id="vapv" src="assets/accueil/neon.mp4" poster="assets/accueil/neon.jpg" muted loop playsinline preload="auto"></video>
   </div>
-</section>
+  <div class="vap-txt">
+    <p class="vap-k">Street food italienne · Genève et Suisse romande</p>
+    <h1>Des pâtes de rue,<br><em>cuisinées devant vous.</em></h1>
+    <p class="vap-p">On installe notre stand dans votre entreprise et sur vos événements, partout en Suisse romande.</p>
+    <div class="vap-acts"><a class="btn btn-p" href="https://ardoise-app-orcin.vercel.app/commande/entreprises">Demander un devis</a><a class="vap-l" href="#portes">Voir nos services</a></div>
+  </div>
+</header>
 <main class="pg" id="suite">
+  <section class="portes w" id="portes" aria-labelledby="portes-t">
+    <h2 id="portes-t" class="rv">Trois façons de <b>nous trouver.</b></h2>
+    <div class="portes-g">
+      <article class="porte porte-1 rv"><img src="assets/accueil/stand-nuit.webp" width="960" height="1200" alt="Le stand Pasta Mo' de nuit, avec son enseigne allumée et des passants" loading="lazy" decoding="async"><div class="porte-c"><h3>Entreprises et événements</h3><p>Afterwork, fête du personnel, course, festival, fête de village : on vient avec le stand, l'équipe et l'enseigne.</p><a class="btn btn-p" href="https://ardoise-app-orcin.vercel.app/commande/entreprises">Demander un devis</a></div></article>
+      <article class="porte rv"><img src="assets/accueil/bol-pesto.webp" width="960" height="1200" alt="Une box de pâtes au pesto tenue en main" loading="lazy" decoding="async"><div class="porte-c"><h3>À emporter sur nos stands</h3><p>Précommandez votre box et récupérez-la sans attendre.</p><a class="porte-l" href="https://ardoise-app-orcin.vercel.app/commande">Précommander ma box</a></div></article>
+      <article class="porte rv"><img src="assets/accueil/bol-parmesan.webp" width="960" height="1200" alt="Du parmesan versé sur une box de pâtes" loading="lazy" decoding="async"><div class="porte-c"><h3>Livraison le soir</h3><p>À Genève, en semaine, de 20h à 23h.</p><span class="porte-b">Bientôt sur Uber Eats</span></div></article>
+    </div>
+  </section>
   <section class="boxes" id="scene" aria-label="Nos trois sauces">
   <div class="stick">
     <div class="lumiere" aria-hidden="true"></div>
@@ -527,244 +552,12 @@ html{background:#000}body{background:#000;color:var(--creme);font:400 17px/1.6 J
 
 <script>
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const $ = (id) => document.getElementById(id);
-  const intro = $('intro'), cam = $('cam'), noirci = $('noirci'), aube = $('aube'), blanc = $('blanc'), indice = $('indice');
-  // les box sont déjà en place sous l'intro : le plan s'allume sur le fond bolognese, sans écran vide à descendre
-  const boxes = $('scene'); boxes.classList.add('chaine'); let lastOp = -1;
-  const clamp = (x) => Math.min(1, Math.max(0, x));
-  const ramp = (p, a, b) => clamp((p - a) / (b - a));
-  const out3 = (t) => 1 - Math.pow(1 - t, 3);
-  const inOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  // Le cœur d'abord : il bat seul dans le noir, puis le M claque, puis les lettres partent en cascade depuis le centre,
-  // et toute l'enseigne prend une surtension avant de se stabiliser. Ensuite le slogan s'écrit, gravé dans le mur.
-  
-  // le cœur bat seul dans le noir, puis l'enseigne chauffe et s'allume progressivement, bloc après bloc
-  const ON = { 3: 0.20, 1: 0.205, 0: 0.225, 2: 0.245 };   // index : 0 P, 1 « astaM », 2 o, 3 cœur
-  const hash = (x) => { const s = Math.sin(x * 127.1) * 43758.5453; return s - Math.floor(s); };
-  let alive = false;   // vrai tant qu'un effet dépend du temps (battement, grésillement)
-  function heart(p, now) {
-    if (p < 0.08) return 0;
-    if (p < ON[3]) {                                          // battement « boum-boum » de plus en plus fort
-      alive = true;
-      const k = ramp(p, 0.08, ON[3]);
-      const t = (now % 1100) / 1100;
-      const beat = Math.exp(-Math.pow((t - 0.08) / 0.035, 2)) + 0.7 * Math.exp(-Math.pow((t - 0.27) / 0.035, 2));
-      return (0.08 + 0.55 * k) * beat + 0.04 * k;
-    }
-    return 0.75 + 0.25 * out3(ramp(p, ON[3], ON[3] + 0.05));
-  }
-  function letter(p, i, now) {
-    if (i === 3) return heart(p, now);
-    const s0 = ON[i], k = ramp(p, s0, s0 + 0.17);
-    if (k <= 0) return 0;
-    let v = 0.04 + 0.96 * inOut(k);                         // le gaz chauffe : la lumière monte doucement
-    if (k < 0.55) {                                          // en chauffant, le tube hésite encore
-      alive = true; const slot = Math.floor(now / 55 + i * 7.3);
-      if (hash(slot + i * 3.1) < 0.32 * (1 - k / 0.55)) v *= 0.25 + 0.4 * hash(slot * 1.7);
-    }
-    return v;
-  }
-
-  // ——— rendu : passes Blender linéaires additionnées sur la carte graphique ———
-  const SC = {"d-e": 0.016, "d-l0": 1.5828, "d-l1": 1.7641, "d-l2": 1.5639, "d-l3": 1.535, "v-e": 0.016, "v-l0": 1.5539, "v-l1": 1.6246, "v-l2": 1.5429, "v-l3": 1.532};
-  const cv = $('gl');
-  const gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
-  if (!gl) { document.documentElement.classList.add('nogl'); }
-  const VS = 'attribute vec2 a;varying vec2 v;uniform vec4 m;void main(){v=vec2(.5)+(a*.5*vec2(1.,-1.))*m.xy;gl_Position=vec4(a,0.,1.);}';
-  const FS = `precision highp float;varying vec2 v;
-  uniform sampler2D t0,t1,t2,t3,t4,t5,t6;uniform vec4 S,I;uniform float se,amb,fill,ex,rim;uniform vec2 px;
-  vec3 dec(sampler2D t,float s){vec3 c=texture2D(t,v).rgb;return c*c*c*s;}
-  vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-  vec3 srgb(vec3 x){return mix(12.92*x,1.055*pow(x,vec3(1./2.4))-.055,step(.0031308,x));}
-  void main(){
-    vec3 e=dec(t0,se);vec3 m=texture2D(t5,v).rgb;
-    vec3 x=e*amb*(1.+fill*vec3(1.,.62,.5))+I.x*dec(t1,S.x)+I.y*dec(t2,S.y)+I.z*dec(t3,S.z)+I.w*dec(t4,S.w);
-    float sh=(1.-.65*m.g)*(1.-.85*m.b);
-    vec3 f=texture2D(t6,v).rgb;
-    float g=fract(sin(dot(floor(v*vec2(2400.,1340.)),vec2(12.9898,78.233)))*43758.5453);
-    float led=.62+.42*smoothstep(0.,.9,f.r);
-    vec3 warm=mix(vec3(1.,.9,.8),vec3(1.),smoothstep(0.,.55,f.r));
-    vec3 face=warm*led*(.93+.14*f.g)*(.982+.036*g);
-    x*=mix(vec3(sh),.58*face,m.r);
-    vec3 c=srgb(aces(x*ex));
-    // fond noir : le mur ne garde que la lueur chaude terracotta (#C45B3F) que l'enseigne projette, le reste tombe au noir
-    float lu=dot(c,vec3(.3,.59,.11));
-    float wall=(1.-m.r)*(1.-smoothstep(.6,.97,lu));
-    vec3 w=vec3(.77,.36,.25)*pow(max(lu-.05,0.),1.45)*2.6; w=mix(w,vec3(1.,.62,.45)*lu*1.15,smoothstep(.6,.95,lu)); c=mix(c,w,wall);
-    // fin contour brun à l'intérieur des lettres (comme une enseigne peinte)
-    float er=1.,dl=m.r;for(int k=0;k<12;k++){float an=float(k)*.5236;vec2 d=vec2(cos(an),sin(an))*px;er=min(er,min(texture2D(t5,v+d*rim).r,texture2D(t5,v+d*rim*.5).r));dl=max(dl,texture2D(t5,v+d*rim*.55).r);}
-    float ring=smoothstep(.25,.7,dl)*(1.-smoothstep(.15,.75,er));
-    c=mix(c,vec3(.165,.10,.07),ring*.94);
-    float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
-    gl_FragColor=vec4(c+(n-.5)/255.,1.);}`;
-  let U = {}, ready = false, set = '', texs = [];
-  function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
-  if (gl) {
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) document.documentElement.classList.add('nogl');
-    gl.useProgram(pr);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    ['t0','t1','t2','t3','t4','t5','t6','S','I','se','amb','fill','ex','m','rim','px'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
-    for (let i = 0; i < 7; i++) gl.uniform1i(U['t' + i], i);
-    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-  }
-  function load() {
-    const s = innerHeight > innerWidth ? 'v' : 'd';
-    if (!gl || s === set) return; set = s; ready = false;
-    const keys = ['e', 'l0', 'l1', 'l2', 'l3', 'm', 'f'];
-    Promise.all(keys.map(k => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = 'assets/accueil/' + s + '-' + k + '.webp'; })))
-      .then(ims => {
-        if (set !== s) return;
-        ims.forEach((im, i) => {
-          gl.activeTexture(gl.TEXTURE0 + i); const t = texs[i] || (texs[i] = gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, t);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        });
-        gl.uniform1f(U.se, SC[s + '-e']); gl.uniform4f(U.S, SC[s + '-l0'], SC[s + '-l1'], SC[s + '-l2'], SC[s + '-l3']);
-        gl.uniform2f(U.px, 1 / ims[5].width, 1 / ims[5].height); gl.uniform1f(U.rim, s === 'v' ? 2 : 3);
-        texAspect = ims[0].width / ims[0].height; ready = true; size(); draw(cur);
-      }).catch(() => document.documentElement.classList.add('nogl'));
-  }
-  let texAspect = 16 / 9;
-  function size() {
-    if (!gl) return;
-    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-    cv.width = Math.round(w * d); cv.height = Math.round(h * d); gl.viewport(0, 0, cv.width, cv.height);
-    const va = w / h; // couverture façon object-fit: cover
-    if (va > texAspect) gl.uniform4f(U.m, 1, texAspect / va, 0, 0); else gl.uniform4f(U.m, va / texAspect, 1, 0, 0);
-  }
-  function render(I, amb, fill, ex) {
-    if (!gl || !ready) return;
-    gl.uniform4f(U.I, I[0], I[1], I[2], I[3]); gl.uniform1f(U.amb, amb); gl.uniform1f(U.fill, fill); gl.uniform1f(U.ex, ex);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-  const progress = () => clamp(-intro.getBoundingClientRect().top / (intro.offsetHeight - innerHeight));
-  const neon = $('neon'), tube = $('tube'), spark = $('spark'), ras = $('ras');
-  const rnd = (k) => { const x = Math.sin(k * 91.7 + 13.1) * 43758.5453; return x - Math.floor(x); };
-  // ——— « là pour rassembler. » en guirlande : des ampoules arrivent des bords et forment la phrase ———
-  const bc = $('bulbs'), bx = bc.getContext('2d');
-  let BU = [], BR = 2.4, DPR = 1, SPR = null;
-  // ——— « là pour rassembler. » : des étincelles arrivent de partout et remplissent le néon ———
-  function sprite(r) {
-    const s = Math.ceil(r * 6), c = document.createElement('canvas'); c.width = c.height = s * 2;
-    const g = c.getContext('2d'), rg = g.createRadialGradient(s, s, 0, s, s, s);
-    rg.addColorStop(0, 'rgba(255,253,245,1)'); rg.addColorStop(0.12, 'rgba(255,236,205,.95)'); rg.addColorStop(0.25, 'rgba(255,170,100,.45)');
-    rg.addColorStop(0.55, 'rgba(255,110,50,.1)'); rg.addColorStop(1, 'rgba(255,90,30,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, s * 2, s * 2); return c;
-  }
-  const tube2 = $('tube2'), neon2 = $('neon2'); let T2 = null;
-  function buildBulbs(W, H, cy, portrait) {
-    DPR = Math.min(devicePixelRatio || 1, 1.5); bc.width = Math.round(W * DPR); bc.height = Math.round(H * DPR);
-    const tw = tube2.offsetWidth, th = tube2.offsetHeight, left = (W - tw) / 2, top = cy - th / 2;
-    neon2.style.transform = `translate(${left}px,${top}px)`;
-    const cs = getComputedStyle(tube2), o = document.createElement('canvas'); o.width = Math.ceil(tw); o.height = Math.ceil(th);
-    const g = o.getContext('2d'); g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(tube2.textContent, tw / 2, th / 2);
-    const d = g.getImageData(0, 0, o.width, o.height).data, step = Math.max(3, parseFloat(cs.fontSize) * 0.06), pts = [];
-    for (let y = 0; y < o.height; y += step) for (let x = 0; x < o.width; x += step) if (d[(Math.round(y) * o.width + Math.round(x)) * 4 + 3] > 120) pts.push([left + x, top + y]);
-    T2 = { left, tw };
-    BR = Math.max(1.4, parseFloat(cs.fontSize) * 0.025);
-    BU = pts.map(([x, y], i) => {          // chaque étincelle part d'un bord de l'écran
-      const side = rnd(i * 3.1), e = rnd(i * 7.7);
-      const sx = side < 0.3 ? -20 : side < 0.6 ? W + 20 : side < 0.8 ? W * e : W * e, sy = side < 0.6 ? H * (0.05 + 0.9 * e) : side < 0.8 ? -20 : H + 20;
-      const cxp = (sx + x) / 2 + (rnd(i * 5.3) - 0.5) * W * 0.5, cyp = (sy + y) / 2 + (rnd(i * 9.1) - 0.5) * H * 0.5;
-      return { x, y, sx, sy, cx: cxp, cy: cyp, d: 0.6 * ((x - left) / tw) + 0.12 * rnd(i * 2.9), tw: rnd(i * 4.4) * 6.28 };
-    });
-    SPR = sprite(BR * DPR);
-  }
-  function drawBulbs(p, now) {
-    bx.clearRect(0, 0, bc.width, bc.height);
-    const t = ramp(p, 0.58, 0.75);
-    // le néon se remplit derrière les étincelles, de gauche à droite
-    const front = clamp((t - 0.3) / 0.62);
-    tube2.style.setProperty('--w', (front <= 0 ? -10 : front * 108).toFixed(1) + '%');
-    if (t <= 0 || t >= 1 || !SPR) return;
-    const hs = SPR.width / 2;
-    bx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < BU.length; i++) {
-      const b = BU[i], u = clamp((t - b.d) / 0.3); if (u <= 0 || u >= 1) continue;
-      const e = inOut(u), q = 1 - e;
-      const x = q * q * b.sx + 2 * q * e * b.cx + e * e * b.x, y = q * q * b.sy + 2 * q * e * b.cy + e * e * b.y;
-      const tw = 0.55 + 0.45 * Math.abs(Math.sin(now / 90 + b.tw * 3));   // scintille
-      bx.globalAlpha = Math.min(1, u * 4) * (1 - Math.pow(u, 6)) * tw;
-      bx.drawImage(SPR, x * DPR - hs, y * DPR - hs);
-    }
-    bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over';
-  }
-
-  let LY = null;   // positions à l'écran, calées sur l'image de l'enseigne
-  function layout() {
-    const W = cam.clientWidth, H = cam.clientHeight, portrait = H > W, ta = portrait ? 1080 / 1920 : 1920 / 1072, va = W / H;
-    const mx = va > ta ? 1 : va / ta, my = va > ta ? ta / va : 1;
-    const X = (u) => W / 2 + (u - 0.5) * W / mx, Y = (v) => H / 2 + (v - 0.5) * H / my;
-    const heart = portrait ? [0.911, 0.487] : [0.829, 0.466];
-    const ny = Y(portrait ? 0.615 : 0.725), ry = ny + tube.offsetHeight * 0.92;
-    const tw = tube.offsetWidth, th = tube.offsetHeight;
-    neon.style.transform = `translate(${(W - tw) / 2}px,${ny - th / 2}px)`;
-    buildBulbs(W, H, ry, portrait);
-    LY = { W, H, hx: X(heart[0]), hy: Y(heart[1]), tx: (W - tw) / 2 + tw * 0.06, tw: tw * 0.9, ty: ny };
-  }
-  layout(); if (document.fonts) document.fonts.ready.then(() => { layout(); draw(cur); });
-  // à l'arrivée, l'enseigne grésille dans le noir par petites salves : elle donne envie de défiler pour l'allumer
-  const T0 = performance.now(); let idleT = 0;
-  function idle(p, now) {
-    if (p >= 0.03 || document.hidden) return null;
-    const P = 2400, t = (now - T0 - 700 + P) % P;
-    if (now - T0 < 700 || t > 560) {
-      clearTimeout(idleT); idleT = setTimeout(() => { if (!raf) raf = requestAnimationFrame(tick); }, (now - T0 < 700 ? 700 - (now - T0) : P - t) + 10);
-      return null;
-    }
-    alive = true;
-    const slot = Math.floor(now / 45), env = 1 - ramp(p, 0, 0.03);
-    return [0, 1, 2, 3].map(i => (hash(slot * 1.31 + i * 7.7) < (i === 1 ? 0.6 : 0.35) ? (0.25 + 0.5 * hash(slot * 2.17 + i)) * env : 0));
-  }
-  function draw(p) {
-    alive = false; const now = performance.now();
-    const fl = idle(p, now), fx = fl ? Math.max(...fl) : 0;
-    noirci.style.opacity = Math.max(0, 1 - out3(ramp(p, 0.0, 0.08)) - 0.85 * fx).toFixed(3);
-    const I = [0, 1, 2, 3].map(i => Math.max(letter(p, i, now), fl ? fl[i] : 0));
-    // surtension : l'enseigne entière flashe un instant, puis se stabilise
-    const surge = Math.exp(-Math.pow((p - 0.42) / 0.012, 2)) * 0.12;
-    // la lumière de l'enseigne remplit la pièce : un peu au premier allumage, pleinement après le retour
-    const lit = (I[0] + I[1] * 2 + I[2] + I[3] * 0.5) / 4.5;
-    const room = 9 + 18 * inOut(ramp(p, 0.30, 0.46)) + 3 * ramp(p, 0.47, 0.55) + 3 * ramp(p, 0.60, 0.74);
-    render(I, 0.45, room * lit, 1.6 * (1 + surge));
-    const z0 = innerHeight > innerWidth ? 1.03 : 1.08;
-    cam.style.transform = `scale(${(z0 - (z0 - 1) * out3(ramp(p, 0.0, 0.85))).toFixed(4)})`;
-    // slogan écrit dans le plâtre, ligne après ligne
-    // « Fait avec cœur, » : une étincelle part du cœur de l'enseigne et écrit la ligne au néon
-    if (!LY) layout();
-    const fly = ramp(p, 0.44, 0.47), wr = ramp(p, 0.47, 0.55);
-    tube.style.setProperty('--w', (wr <= 0 ? -10 : 2 + 98 * wr / 0.94 * 0.94 + 6 * wr).toFixed(1) + '%');
-    let so = 0, sx = 0, sy = 0;
-    if (fly > 0 && wr < 1) {
-      if (wr <= 0) { const e = inOut(fly); sx = LY.hx + (LY.tx - LY.hx) * e; sy = LY.hy + (LY.ty - LY.hy) * e - Math.sin(Math.PI * e) * LY.H * 0.06; }
-      else { sx = LY.tx + LY.tw * wr; sy = LY.ty + Math.sin(wr * 38) * LY.H * 0.012; }
-      so = 1; alive = true;
-    }
-    spark.style.opacity = so ? (0.75 + 0.25 * hash(Math.floor(now / 40))).toFixed(2) : '0';
-    if (so) spark.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`;
-    // une fois écrite, la ligne grésille une fraction de seconde puis tient
-    let tf = 1; if (wr >= 1 && p < 0.562) { alive = true; tf = hash(Math.floor(now / 50)) < 0.4 ? 0.35 : 1; }
-    tube.style.opacity = tf;
-    if (p > 0.57 && p < 0.80) alive = true;
-    drawBulbs(p, now);
-    aube.style.opacity = inOut(ramp(p, 0.76, 0.88)).toFixed(3);
-    blanc.style.opacity = inOut(ramp(p, 0.78, 0.88)).toFixed(3);
-    indice.style.opacity = (1 - ramp(p, 0.02, 0.07)).toFixed(3);
-    const op = +inOut(ramp(p, 0.84, 0.93)).toFixed(3);
-    if (op !== lastOp) { lastOp = op; boxes.style.setProperty('--op', op); boxes.classList.toggle('vu', op > 0); }
-  }
-  let target = 0, cur = 0, raf = 0;
-  function tick() { cur += (target - cur) * 0.2; if (Math.abs(target - cur) < 0.0003) cur = target; draw(cur); raf = (cur === target && !alive) ? 0 : requestAnimationFrame(tick); }
-  const onScroll = () => { target = progress(); if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', onScroll, { passive: true }); let lw = innerWidth, lh = innerHeight, rt; addEventListener('resize', () => { if (innerWidth === lw && Math.abs(innerHeight - lh) < 160) return; lw = innerWidth; lh = innerHeight; clearTimeout(rt); rt = setTimeout(() => { load(); size(); layout(); onScroll(); }, 150); });
-  load();
-  window.__set = (p) => { target = cur = p; draw(p); };
-  onScroll();
+  const v = document.getElementById('vapv'), h = document.getElementById('intro');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('on'); return; }
+  const go = () => { h.classList.add('on'); v.play().catch(() => {}); };
+  if (v.readyState >= 3) go(); else { v.addEventListener('canplay', go, { once: true }); setTimeout(go, 2500); }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(h);
 })();
 </script>
 <script>
