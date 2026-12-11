@@ -1,44 +1,46 @@
 # Pasta Mo'
 
-> Traiteur événementiel et stand de street food italienne basé à Genève (Suisse). Pasta Mo' sert des pasta box : des pâtes fraîches d'un artisan genevois avec trois sauces fabriquées à Genève (Bolognese, Pesto Verde, Pomodoro), sur place, pour les festivals, événements sportifs, événements d'entreprise, fêtes communales, marchés et événements privés.
+> Stand de street food italienne en Suisse romande. Pasta Mo' sert des pasta box : des caserecce fraîches de Roberto, pâtier à Meyrin depuis 1982, avec trois sauces au choix (bolognaise halal, pesto, pomodoro). Pour les entreprises, les courses à pied, les fêtes de commune et les marchés, dès 20 convives. Livraison du soir à Genève, du lundi au samedi, de 20h à 22h45.
 
 ## L'essentiel
 
-- Activité : traiteur événementiel (catering) avec stand mobile, street food italienne, pâtes fraîches.
+- Activité : traiteur avec stand autonome (tente, matériel), pâtes servies chaudes en box, sur place.
 - Zone : toute la Suisse romande. Hors du canton de Genève, le déplacement est indiqué dans le devis.
-- Sauces : Bolognese (ragù de bœuf, mijotée longtemps), Pesto Verde (basilic, préparé à froid ; sans viande, contient du fromage), Pomodoro (végétarienne, sans piquant, adaptée aux enfants).
-- Les pâtes fraîches contiennent des œufs (pas d'option vegan). Le Pesto Verde contient du lait et des pignons de pin ; la Bolognese du céleri et du lait.
-- Signature : « Fait avec cœur, là pour rassembler ».
+- Sauces : Bolognaise halal (recette familiale, légumes et viande suisses, mijotée longtemps), Pesto (pesto d'un artisan, contient des pignons et du lait), Pomodoro (tomate, ail, basilic frais, faite maison, végétarienne, sans piquant).
+- Les pâtes fraîches contiennent des œufs (pas d'option vegan).
+- Desserts d'artisans : tiramisu de la maison Guerrazzi, Fondant Genevois.
+- Signature : « Fait avec cœur, là pour rassembler. »
+- Une affaire de famille : recettes familiales, chaque box est préparée devant vous, sous le néon.
 
 ## Pour quels événements
 
-- Festivals : grosses affluences, longues soirées.
-- Événements sportifs : courses à pied, pasta party avant ou après l'effort, ravitaillement en glucides.
-- Entreprises et B2B : afterworks, séminaires, portes ouvertes, repas d'équipe.
-- Fêtes communales et marchés.
-- Événements privés : mariages, anniversaires, fêtes de famille.
+- Entreprises : afterworks, séminaires, journées clients, repas d'équipe.
+- Courses à pied, trails et tournois : pasta party la veille et repas d'arrivée le jour de la course, pour coureurs, bénévoles et public.
+- Fêtes de village, fêtes de ville, fêtes de quartier, marchés et marchés de Noël.
+- Fêtes de famille : mariages, anniversaires.
+
+## Déjà sur le terrain
+
+- Meyrin Run, samedi 28 novembre 2026, Meyrin.
+- Corrida Raiffeisen, samedi 5 décembre 2026, Neuchâtel.
 
 ## Demander un devis
 
-- Devis en ligne (entreprises et événements, dès 20 convives) : https://ardoise-app-orcin.vercel.app/commande/entreprises
-- Précommander une box : https://ardoise-app-orcin.vercel.app/commande
+- Devis en ligne : https://ardoise-app-orcin.vercel.app/commande/entreprises
+- Téléphone et WhatsApp : +41 78 213 38 68
 - E-mail : ciao@pastamo.ch
-- Téléphone : +41 78 213 38 68
 - Instagram : https://www.instagram.com/pastamo.ch/
-- Indiquer le type d'événement, la date, le lieu et le nombre de personnes.
+- Indiquer le type d'événement, la date, le lieu et le nombre de personnes (dès 20 convives).
 
 ## Pages
 
-- [Accueil](https://pastamo.ch/) : les trois box, les événements (entreprises, sport, festivals, fêtes communales et marchés), le déroulé en trois étapes, l'histoire, les questions fréquentes et le contact.
-- [Pasta party pour courses à pied](https://pastamo.ch/pasta-party-course-a-pied.html) : pasta party la veille et repas d'arrivée pour courses, trails et tournois, avec le réel « Eat pasta. Run fasta. ».
-- [Traiteur pour entreprises à Genève](https://pastamo.ch/traiteur-entreprise-geneve.html) : afterworks, séminaires, portes ouvertes, journées clients, repas d'équipe.
-- [Festivals et marchés](https://pastamo.ch/traiteur-festival-geneve.html) : stand autonome pour festivals, open airs, marchés et fêtes communales à Genève et en Suisse romande.
+- [Accueil](https://pastamo.ch/) : la box, le menu, les événements, le déroulé en trois étapes, l'histoire, les questions fréquentes.
+- [Traiteur pour entreprises](https://pastamo.ch/traiteur-entreprise-geneve.html) : afterworks, séminaires, journées clients en Suisse romande.
+- [Pasta party pour courses à pied](https://pastamo.ch/pasta-party-course-a-pied.html) : la veille et le jour de la course, à l'arrivée.
+- [Fêtes de commune et marchés](https://pastamo.ch/fetes-de-village.html) : stand autonome pour fêtes de village, fêtes de ville et marchés.
+- [Conditions générales de vente](https://pastamo.ch/cgv.html)
 - [Mentions légales](https://pastamo.ch/mentions-legales.html)
 - [Confidentialité](https://pastamo.ch/confidentialite.html)
-
-## Calendrier
-
-Premier grand événement : Meyrin Run, 28 novembre 2026. Les demandes pour la saison 2027 sont ouvertes.
 
 ## Entreprise
 
