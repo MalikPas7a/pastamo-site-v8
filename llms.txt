@@ -26,7 +26,7 @@
 
 ## Demander un devis
 
-- Devis en ligne : https://ardoise-app-orcin.vercel.app/commande/entreprises
+- Devis en ligne : https://commande.pastamo.ch/commande/entreprises
 - Téléphone et WhatsApp : +41 78 213 38 68
 - E-mail : ciao@pastamo.ch
 - Instagram : https://www.instagram.com/pastamo.ch/
