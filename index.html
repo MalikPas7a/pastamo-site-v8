@@ -123,6 +123,8 @@ h3{font:500 21px/1.2 var(--sans);letter-spacing:-.01em}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(76vw,340px);scroll-snap-align:start;scroll-margin-left:22px;display:flex;flex-direction:column;gap:10px;transition:transform .45s var(--ease)}
 .card .ph{overflow:hidden;border-radius:22px;background:#e7c3ae}
+.card .ph.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;aspect-ratio:1}.card .ph.duo img{aspect-ratio:auto;height:100%}
+a.card{color:inherit;text-decoration:none}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s var(--ease)}
 .card h3{font:400 30px/1.05 var(--serif);margin-top:6px}
 .card p{color:var(--mute-d);font-size:15.5px}
@@ -388,6 +390,15 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
     <article class="card fade"><div class="ph"><img src="media/bolo.webp" alt="Box Pasta Mo' à la bolognaise" loading="lazy"></div><h3>Bolognaise halal</h3><p>Recette familiale. Légumes et viande suisses, mijotée longtemps.</p></article>
     <article class="card fade"><div class="ph"><img src="media/pesto.webp" alt="Box Pasta Mo' au pesto, tenue en main" loading="lazy"></div><h3>Pesto</h3><p>Le pesto d'un artisan. Contient des pignons.</p></article>
     <article class="card fade"><div class="ph"><img src="media/pomodoro.webp" alt="Box Pasta Mo' à la sauce pomodoro" loading="lazy"></div><h3>Pomodoro</h3><p>Tomate, ail, basilic frais. Faite maison.</p></article>
+    <article class="card fade"><div class="ph"><img src="media/lasagne.webp" alt="Lasagnes bolognaise Pasta Mo' en barquette" loading="lazy"></div><h3>Lasagnes bolognaise</h3><p>Format individuel, bolognaise halal maison. En livraison le soir.</p></article>
+  </div>
+  <div class="sub2">
+    <p class="k">Les menus · livraison du soir</p>
+    <h2 class="rv"><span>Box, dessert et topping</span></h2>
+  </div>
+  <div class="rail" tabindex="0" role="region" aria-label="Défiler les menus">
+    <a class="card fade" href="https://commande.pastamo.ch/commande/livraison#menus"><div class="ph"><img src="media/menu-solo.webp" alt="Menu solo : une box Pasta Mo' et un tiramisu" loading="lazy"></div><h3>Menu solo · 22.90</h3><p>1 box, 1 dessert au choix (tiramisu ou Fondant Genevois) et 1 topping.</p></a>
+    <a class="card fade" href="https://commande.pastamo.ch/commande/livraison#menus"><div class="ph duo"><img src="media/bolo.webp" alt="" loading="lazy"><img src="media/pesto.webp" alt="" loading="lazy"><img src="media/tiramisu.webp" alt="" loading="lazy"><img src="media/fondant.webp" alt="" loading="lazy"></div><h3>Menu duo · 44.90</h3><p>2 box, 2 desserts au choix (tiramisu ou Fondant Genevois) et 2 toppings.</p></a>
   </div>
   <div class="sub2">
     <p class="k">Les desserts</p>
