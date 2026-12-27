@@ -297,6 +297,11 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .lg img{height:72px;width:auto}
 .lg small{font:500 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d);max-width:9em}
 @keyframes defile{to{transform:translateX(-50%)}}
+.partners{position:relative;z-index:2;background:var(--cream);color:var(--dark);padding:8px 0 0}.partners .head{padding:0 22px;display:flex;flex-direction:column;gap:12px;margin-bottom:22px}.partners .k{color:var(--terra)}
+.partners .logos{border-top:1px solid var(--line-d);border-bottom:0}
+.lg.lg-wide img{height:40px}
+@media (min-width:900px){.partners .head{padding-inline:56px}.lg.lg-wide img{height:46px}}
+
 @media (min-width:900px){.ev-stage{height:auto;min-height:0;display:grid;grid-template-columns:1fr minmax(0,560px);gap:56px;align-items:end;padding:120px 56px 96px;background:var(--night)}.ev-media{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;grid-column:2;grid-row:1}.ev-shade{display:none}.ev-cap{position:static;grid-column:1;grid-row:1;max-width:560px;padding-bottom:12px}.lg img{height:84px}}
 @media (prefers-reduced-motion:reduce){.logos-in{animation:none;flex-wrap:wrap;width:auto}.ev-layer,.ev-layer video{transition:none;transform:none}}
 
@@ -409,6 +414,33 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
   <div class="rail" tabindex="0" role="region" aria-label="Défiler la sélection">
     <article class="card fade"><div class="ph"><img src="media/menu/tiramisu.webp" alt="Tiramisu Guerrazzi en pot" loading="lazy"></div><h3>Tiramisu Guerrazzi</h3><p>Le tiramisu de la maison Guerrazzi.</p></article>
     <article class="card fade"><div class="ph"><img src="media/menu/fondant.webp" alt="Fondant Genevois L'Original, une part coupée" loading="lazy"></div><h3>Fondant Genevois</h3><p>Fait à la main à Carouge. Individuel de 70 g, ou L'Original de 170 g à partager.</p></article>
+  </div>
+</section>
+
+<section class="partners" aria-labelledby="pa-t">
+  <div class="head">
+    <p class="k">Nos partenaires</p>
+    <h2 id="pa-t" class="rv"><span>Des artisans d'ici</span></h2>
+  </div>
+  <div class="logos" role="region" aria-label="Nos partenaires">
+    <div class="logos-in">
+      <span class="lg"><img src="media/partenaires/roberto.svg" alt="Roberto, pasta fresca" width="259" height="184" loading="lazy" decoding="async"><small>Pâtes fraîches · depuis 1982</small></span>
+      <span class="lg"><img src="media/partenaires/guerrazzi.webp" alt="Maison Guerrazzi" width="200" height="200" loading="lazy" decoding="async"><small>Tiramisu</small></span>
+      <span class="lg"><img src="media/partenaires/fondant-genevois.webp" alt="Fondant Genevois" width="339" height="200" loading="lazy" decoding="async"><small>Fondant · Carouge</small></span>
+      <span class="lg lg-wide"><img src="media/partenaires/loretta.webp" alt="Loretta" width="1029" height="200" loading="lazy" decoding="async"><small>Huile d'olive</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/roberto.svg" alt="" width="259" height="184" loading="lazy" decoding="async"><small>Pâtes fraîches · depuis 1982</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/guerrazzi.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><small>Tiramisu</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/fondant-genevois.webp" alt="" width="339" height="200" loading="lazy" decoding="async"><small>Fondant · Carouge</small></span>
+      <span class="lg lg-wide" aria-hidden="true"><img src="media/partenaires/loretta.webp" alt="" width="1029" height="200" loading="lazy" decoding="async"><small>Huile d'olive</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/roberto.svg" alt="" width="259" height="184" loading="lazy" decoding="async"><small>Pâtes fraîches · depuis 1982</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/guerrazzi.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><small>Tiramisu</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/fondant-genevois.webp" alt="" width="339" height="200" loading="lazy" decoding="async"><small>Fondant · Carouge</small></span>
+      <span class="lg lg-wide" aria-hidden="true"><img src="media/partenaires/loretta.webp" alt="" width="1029" height="200" loading="lazy" decoding="async"><small>Huile d'olive</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/roberto.svg" alt="" width="259" height="184" loading="lazy" decoding="async"><small>Pâtes fraîches · depuis 1982</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/guerrazzi.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><small>Tiramisu</small></span>
+      <span class="lg" aria-hidden="true"><img src="media/partenaires/fondant-genevois.webp" alt="" width="339" height="200" loading="lazy" decoding="async"><small>Fondant · Carouge</small></span>
+      <span class="lg lg-wide" aria-hidden="true"><img src="media/partenaires/loretta.webp" alt="" width="1029" height="200" loading="lazy" decoding="async"><small>Huile d'olive</small></span>
+    </div>
   </div>
 </section>
 
