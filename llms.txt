@@ -6,7 +6,7 @@
 
 - Activité : traiteur avec stand autonome (tente, matériel), pâtes servies chaudes en box, sur place.
 - Zone : toute la Suisse romande. Hors du canton de Genève, le déplacement est indiqué dans le devis.
-- Sauces : Bolognaise halal (recette familiale, légumes et viande suisses, mijotée longtemps), Pesto (pesto d'un artisan, contient des pignons et du lait), Pomodoro (tomate, ail, basilic frais, faite maison, vegan, sans piquant).
+- Sauces : Bolognaise halal (recette familiale, légumes et viande suisses, mijotée longtemps), Pesto (pesto d'un artisan, contient du lait, des œufs et des pignons), Pomodoro (tomate, ail, basilic frais, faite maison, vegan, sans piquant).
 - Les pâtes fraîches sont sans œuf. Avec la sauce pomodoro, la box est vegan.
 - Lasagnes bolognaise halal en format individuel, en livraison le soir.
 - Desserts d'artisans : tiramisu de la maison Guerrazzi ; Fondant Genevois au chocolat, individuel de 70 g ou L'Original de 170 g à partager.
@@ -15,7 +15,9 @@
 
 ## Livraison du soir (commande en direct)
 
-- Du lundi au samedi, de 19h à 23h. On livre nous-mêmes, la box arrive chaude.
+- Du lundi au samedi, commandes de 19h à 23h. On livre nous-mêmes, la box arrive chaude.
+- Zones depuis notre cuisine des Acacias : zone 1 (Genève, Carouge, Lancy, Onex, Cointrin…) livraison offerte, minimum 20 CHF ; zone 2 (Meyrin, Vernier, Chêne, Thônex, Veyrier…) 2.90 CHF, minimum 25 CHF ; zone 3 (Versoix, Satigny, Hermance, Coppet…) 6.90 CHF, minimum 50 CHF.
+- Première commande : un dessert offert avec le code FLYER (tiramisu ou fondant 70 g), jusqu'au 31 janvier 2027.
 - Commander : https://commande.pastamo.ch/commande/livraison (paiement en ligne : carte, TWINT, Apple Pay, Google Pay).
 - Prix en direct : box pomodoro 14.90 CHF, box bolognaise ou pesto 16.90 CHF, lasagnes 19.90 CHF, tiramisu 7.00 CHF, Fondant Genevois 6.50 CHF (70 g) ou 12.90 CHF (170 g).
 - Menus : solo 22.90 CHF (1 box, 1 dessert, 1 topping), duo 44.90 CHF (2 box, 2 desserts, 2 toppings).
@@ -54,4 +56,4 @@
 
 ## Entreprise
 
-Pasta Mo' · Entreprise individuelle de Younes Malik · Chemin des Sports 16, 1203 Genève, Suisse.
+Pasta Mo' · Entreprise individuelle de Younes Malik · Chemin des Sports 16, 1203 Genève, Suisse. Cuisine de production : rue Eugène-Marziano 33, 1227 Les Acacias (pas de vente sur place).
