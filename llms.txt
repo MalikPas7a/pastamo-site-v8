@@ -1,6 +1,6 @@
 # Pasta Mo'
 
-> Stand de street food italienne en Suisse romande. Pasta Mo' sert des pasta box : des caserecce fraîches de Roberto, pâtier à Meyrin depuis 1982, avec trois sauces au choix (bolognaise halal, pesto, pomodoro). Pour les entreprises, les courses à pied, les fêtes de commune et les marchés, dès 20 convives. Livraison du soir du lundi au samedi, de 19h à 23h, commande en direct sur https://commande.pastamo.ch/commande/livraison.
+> Stand de street food italienne en Suisse romande. Pasta Mo' sert des pasta box : des caserecce fraîches de Roberto, pâtier à Meyrin depuis 1982, avec trois sauces au choix (bolognaise halal, pesto, pomodoro). Pour les entreprises, les courses à pied, les fêtes de commune et les marchés, dès 20 convives. Livraison du soir tous les jours, de 19h à 23h, commande en direct sur https://commande.pastamo.ch/commande/livraison.
 
 ## L'essentiel
 
@@ -15,7 +15,7 @@
 
 ## Livraison du soir (commande en direct)
 
-- Du lundi au samedi, commandes de 19h à 23h. On livre nous-mêmes, la box arrive chaude.
+- Tous les jours, commandes de 19h à 23h. On livre nous-mêmes, la box arrive chaude.
 - Zones depuis notre cuisine des Acacias : zone 1 (Genève, Carouge, Lancy, Onex, Cointrin…) livraison offerte, minimum 20 CHF ; zone 2 (Meyrin, Vernier, Chêne, Thônex, Veyrier…) 2.90 CHF, minimum 25 CHF ; zone 3 (Versoix, Satigny, Hermance, Coppet…) 6.90 CHF, minimum 50 CHF.
 - Première commande : un dessert offert avec le code FLYER (tiramisu ou fondant 70 g), jusqu'au 31 janvier 2027.
 - Commander : https://commande.pastamo.ch/commande/livraison (paiement en ligne : carte, TWINT, Apple Pay, Google Pay).
