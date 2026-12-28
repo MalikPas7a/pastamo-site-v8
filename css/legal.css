@@ -76,3 +76,6 @@ p { margin: 0 0 18px; }
   .legal-home { font-size: .86rem; }
   .legal-main { padding-right: 20px; padding-left: 20px; }
 }
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

@@ -334,6 +334,25 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 @media (min-width:900px){.liv{padding:96px 56px}.liv-in{padding:56px 64px}}
 .liv-in{position:relative;overflow:hidden}.liv-img{display:none}
 @media (min-width:900px){.liv-in{padding-right:46%}.liv-img{display:block;position:absolute;right:0;top:0;width:42%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}}
+
+/* premium 28.12 : sections qui montent en carte, photos dévoilées, fondu entre pages */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:var(--ease)}
+.sec,.events,.story,.faq,.foot{margin-top:-32px;border-radius:32px 32px 0 0}
+.events{padding-bottom:32px}
+@supports (animation-timeline:view()){
+  .sec,.events,.story,.faq,.foot{animation:carte linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes carte{from{clip-path:inset(0 6% 0 6% round 44px 44px 0 0)}to{clip-path:inset(0 0 0 0 round 32px 32px 0 0)}}
+}
+.js-mv .mv{clip-path:inset(100% 0 0 0 round 22px);transition:clip-path 1.1s var(--out)}
+.js-mv .mv img{scale:1.1;transition:scale 1.5s var(--out),transform .7s var(--ease)}
+.js-mv .mv.in{clip-path:inset(0 0 0 0 round 22px)}
+.js-mv .mv.in img{scale:1}
+@media (prefers-reduced-motion:reduce){
+  .sec,.events,.story,.faq,.foot{animation:none}
+  .js-mv .mv,.js-mv .mv img{clip-path:none;scale:1;transition:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
 </style>
 <script defer data-domain="pastamo.ch" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
 </head>
@@ -397,17 +416,17 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
     <h2 id="menu-t" class="rv"><span>Trois sauces, une seule box</span></h2>
   </div>
   <div class="rail" tabindex="0" role="region" aria-label="Défiler la sélection">
-    <article class="card fade"><div class="ph"><img src="media/menu/bolo.webp" alt="Box Pasta Mo' bolognaise halal, caserecce et basilic" loading="lazy"></div><h3>Bolognaise halal</h3><p>Recette familiale. Légumes et viande suisses, mijotée longtemps.</p></article>
-    <article class="card fade"><div class="ph"><img src="media/menu/pesto.webp" alt="Box Pasta Mo' au pesto, caserecce et pignons" loading="lazy"></div><h3>Pesto</h3><p>Le pesto d'un artisan. Contient des pignons.</p></article>
-    <article class="card fade"><div class="ph"><img src="media/menu/pomodoro.webp" alt="Box Pasta Mo' à la sauce pomodoro et basilic" loading="lazy"></div><h3>Pomodoro</h3><p>Tomate, ail, basilic frais. Faite maison.</p></article>
+    <article class="card fade"><div class="ph mv"><img src="media/menu/bolo.webp" alt="Box Pasta Mo' bolognaise halal, caserecce et basilic" loading="lazy"></div><h3>Bolognaise halal</h3><p>Recette familiale. Légumes et viande suisses, mijotée longtemps.</p></article>
+    <article class="card fade"><div class="ph mv"><img src="media/menu/pesto.webp" alt="Box Pasta Mo' au pesto, caserecce et pignons" loading="lazy"></div><h3>Pesto</h3><p>Le pesto d'un artisan. Contient des pignons.</p></article>
+    <article class="card fade"><div class="ph mv"><img src="media/menu/pomodoro.webp" alt="Box Pasta Mo' à la sauce pomodoro et basilic" loading="lazy"></div><h3>Pomodoro</h3><p>Tomate, ail, basilic frais. Faite maison.</p></article>
   </div>
   <div class="sub2">
     <p class="k">Les desserts</p>
     <h2 class="rv"><span>Deux desserts d'artisans</span></h2>
   </div>
   <div class="rail" tabindex="0" role="region" aria-label="Défiler la sélection">
-    <article class="card fade"><div class="ph"><img src="media/menu/tiramisu.webp" alt="Tiramisu Guerrazzi en pot" loading="lazy"></div><h3>Tiramisu Guerrazzi</h3><p>Le tiramisu de la maison Guerrazzi.</p></article>
-    <article class="card fade"><div class="ph"><img src="media/menu/fondant.webp" alt="Fondant Genevois L'Original, une part coupée" loading="lazy"></div><h3>Fondant Genevois</h3><p>Fait à la main à Carouge. Individuel de 70 g, ou L'Original de 170 g à partager.</p></article>
+    <article class="card fade"><div class="ph mv"><img src="media/menu/tiramisu.webp" alt="Tiramisu Guerrazzi en pot" loading="lazy"></div><h3>Tiramisu Guerrazzi</h3><p>Le tiramisu de la maison Guerrazzi.</p></article>
+    <article class="card fade"><div class="ph mv"><img src="media/menu/fondant.webp" alt="Fondant Genevois L'Original, une part coupée" loading="lazy"></div><h3>Fondant Genevois</h3><p>Fait à la main à Carouge. Individuel de 70 g, ou L'Original de 170 g à partager.</p></article>
   </div>
 </section>
 
@@ -494,7 +513,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 </section>
 
 <section class="story" aria-labelledby="story-t">
-  <div class="ph"><img src="media/histoire2.webp" alt="Sous le néon Pasta Mo', une box pesto préparée au stand" loading="lazy"></div>
+  <div class="ph mv"><img src="media/histoire2.webp" alt="Sous le néon Pasta Mo', une box pesto préparée au stand" loading="lazy"></div>
   <div class="txt">
     <p class="k">Notre histoire</p>
     <h2 id="story-t" class="rv"><span>Une affaire de famille</span></h2>
@@ -598,6 +617,23 @@ r.addEventListener('scroll',()=>{t||(t=requestAnimationFrame(up))},{passive:true
 const step=()=>its[0].getBoundingClientRect().width+16;
 rp&&rp.addEventListener('click',()=>r.scrollBy({left:-step(),behavior:rm?'auto':'smooth'}));
 rn&&rn.addEventListener('click',()=>r.scrollBy({left:step(),behavior:rm?'auto':'smooth'}));
+})();
+</script>
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const E='cubic-bezier(.16,1,.3,1)';
+if(!rm){document.documentElement.classList.add('js-mv');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>0)return;io.unobserve(e.target);
+  const ms=e.target.classList.contains('mv')?[e.target]:[...e.target.querySelectorAll('.mv')];
+  ms.forEach((m,k)=>{m.style.transitionDelay=Math.min(k,4)*90+'ms';m.classList.add('in')})}),{rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.mv').forEach(m=>{const r=m.closest('.rail');if(!r)io.observe(m)});
+ document.querySelectorAll('.rail').forEach(r=>{if(r.querySelector('.mv'))io.observe(r)});}
+document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('summary');
+ s.addEventListener('click',e=>{if(rm)return;e.preventDefault();if(d.dataset.anim)return;d.dataset.anim=1;
+  const h0=d.offsetHeight,done=()=>{d.style.overflow='';delete d.dataset.anim};d.style.overflow='hidden';
+  if(d.open){const a=d.animate({height:[h0+'px',s.offsetHeight+'px']},{duration:260,easing:E});a.onfinish=()=>{d.open=false;done()}}
+  else{d.open=true;const h1=d.offsetHeight;d.animate({height:[h0+'px',h1+'px']},{duration:380,easing:E}).onfinish=done;
+   [...d.children].filter(c=>c!==s).forEach(c=>c.animate({opacity:[0,1],transform:['translateY(-8px)','none']},{duration:380,easing:E}))}})});
 })();
 </script>
 </body>
