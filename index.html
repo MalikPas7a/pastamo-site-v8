@@ -354,11 +354,32 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 
+
+.stack{list-style:none;display:grid;gap:14px;padding:18px 16px 0;margin:0}
+.stack li{position:sticky;top:calc(70px + var(--i,0)*12px);height:min(76svh,720px);border-radius:26px;overflow:hidden;background:var(--dark);color:var(--cream);isolation:isolate;transform-origin:50% 0;will-change:transform}
+.stack li:nth-child(2){--i:1}.stack li:nth-child(3){--i:2}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.08);transition:transform 1.2s var(--out)}
+.stack li.in img{transform:none}
+.stack li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,13,11,.35),rgba(18,13,11,0) 28%,rgba(18,13,11,.1) 45%,rgba(18,13,11,.88))}
+.st-in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.st-n{position:absolute;top:20px;left:22px;font:500 13px/1 var(--sans);letter-spacing:.02em;opacity:.85}
+.st-big{font:400 clamp(58px,17vw,150px)/.9 var(--serif);letter-spacing:-.015em;margin-bottom:10px}
+.st-big em{font-style:italic;color:#F6C9B2}
+.stack h3{font:500 15px/1.2 var(--sans);letter-spacing:.02em;opacity:.9}
+.stack p:not(.st-big){color:rgba(244,237,227,.86);font-size:15.5px;line-height:1.45;max-width:34ch}
+.stack a{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--dark);font:500 15px/1 var(--sans);text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.stack a:active{transform:scale(.97)}
+@media (hover:hover){.stack a:hover{background:var(--terra-on);color:var(--cream)}}
+@media (min-width:900px){.stack{padding:28px 56px 0;gap:20px;max-width:1180px;margin-inline:auto;width:100%}.stack li{height:80svh}.st-in{padding:44px}.st-n{left:44px;top:40px}}
+@media (prefers-reduced-motion:reduce){.stack li{position:relative;top:auto;transform:none!important}.stack img{transform:none;transition:none}}
 /* ===== La box qui se remplit (30.12) ===== */
 .sauce{padding:0 22px;display:grid;gap:22px;margin-bottom:56px}
 .sauce-stage{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#b4482f;cursor:pointer;-webkit-tap-highlight-color:transparent;max-width:620px}
-.sauce-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0% at var(--x,50%) var(--y,100%));transform:scale(1.08);transition:clip-path .9s var(--out),transform 1.4s var(--out)}
-.sauce-stage img.on{clip-path:circle(150% at var(--x,50%) var(--y,100%));transform:none}
+.sauce-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .7s var(--out)}
+.sauce-stage img.on{transform:none}
+.sauce-stage img.out{transform:translateX(-100%)}
+.sauce-stage img.from-l{transform:translateX(-100%)}
+.sauce-stage img.out.to-r{transform:translateX(100%)}
 .sauce-hint{position:absolute;left:14px;bottom:14px;z-index:9;font:500 13px/1 var(--sans);color:var(--cream);background:rgba(18,13,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:9px 12px;border-radius:999px;transition:opacity .4s}
 .sauce.used .sauce-hint{opacity:0}
 .sauce-ui{display:grid;gap:18px;align-content:start}
@@ -378,10 +399,18 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .fill .k{margin-bottom:-4px}
 .fill-stage{position:relative;aspect-ratio:4/5;max-height:38svh;width:auto;border-radius:24px;overflow:hidden;background:#c06a50}
 .fill-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.fill-stage img+img{clip-path:inset(100% 0 0 0)}
+.fill-stage img{transform:scale(1.18);transform-origin:50% 60%;will-change:transform}
+.fill-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,11,0) 45%,rgba(18,13,11,.55))}
+.fill-big{position:absolute;left:16px;bottom:-.12em;z-index:2;font:italic 400 clamp(120px,34vw,260px)/1 var(--serif);color:var(--cream);overflow:hidden;height:1em}
+.fill-big b{display:block;font-weight:400;transition:transform .5s var(--out),opacity .3s}
+.fill-big b.go{transform:translateY(-40%);opacity:0;transition:none}
+.fill-n{z-index:2}
 .fill-n{position:absolute;right:12px;top:12px;font:500 13px/1 var(--sans);color:var(--cream);background:rgba(18,13,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 11px;border-radius:999px}
 .fill-n b{font-weight:600}
 .fill-steps{list-style:none;display:grid;margin:4px 0 0}
+.fill-steps li::before{content:none!important}
+.fill-steps li{grid-template-columns:1fr!important}
+.fill-stage{width:100%}
 .fill-steps li{grid-area:1/1;display:grid;gap:4px;opacity:0;transform:translateY(14px);transition:opacity .35s var(--ease),transform .55s var(--out)}
 .fill-steps li.on{opacity:1;transform:none}
 .fill-steps b{font:400 clamp(28px,7vw,40px)/1.05 var(--serif)}
@@ -393,7 +422,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .fill .btns{margin:0 0 56px}
 
 .liv-ph{margin:0 0 8px;width:100%;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:5/4}
-.liv-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.liv-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
 .liv-ph figcaption{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--sans);color:var(--cream);background:rgba(18,13,11,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:9px 13px;border-radius:999px}
 .liv-ph figcaption i{width:8px;height:8px;border-radius:50%;background:#ffb27a;box-shadow:0 0 0 0 rgba(255,178,122,.6);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,178,122,0)}100%{box-shadow:0 0 0 0 rgba(255,178,122,0)}}
@@ -471,7 +500,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 </section>
 
 <section class="liv" id="ce-soir" aria-labelledby="liv-t">
-  <div class="liv-in"><figure class="liv-ph"><img class="liv-img" src="media/p/DSC08404.webp" alt="Une box pesto tenue à la main, encore chaude" loading="lazy" decoding="async"><figcaption><i></i>Ce soir · 19h – 23h</figcaption></figure>
+  <div class="liv-in"><figure class="liv-ph"><img class="liv-img" src="media/p/DSC08629.webp" alt="Une box Pasta Mo' avec son dessert posé dessus" loading="lazy" decoding="async"><figcaption><i></i>Ce soir · 19h – 23h</figcaption></figure>
     <p class="k">Nouveau · Livraison du soir à Genève</p>
     <h2 id="liv-t" class="rv"><span>Ce soir, chez vous</span></h2>
     <p class="p">Votre box livrée chaude par notre équipe, tous les jours. Commandes de 19h à 23h.</p>
@@ -490,7 +519,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
       <img class="on" src="media/menu/bolo.webp" alt="" data-s="0">
       <img src="media/menu/pesto.webp" alt="" data-s="1" loading="lazy">
       <img src="media/menu/pomodoro.webp" alt="" data-s="2" loading="lazy">
-      <span class="sauce-hint" aria-hidden="true">Touchez une sauce</span>
+      <span class="sauce-hint" aria-hidden="true">Glissez ou touchez une sauce</span>
     </div>
     <div class="sauce-ui">
       <div class="sauce-tabs" role="tablist" aria-label="Choisir une sauce">
@@ -545,24 +574,18 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <section class="where" id="ou" aria-labelledby="where-t">
   <p class="k">Où l'on nous croise</p>
   <h2 id="where-t" class="rv"><span>Partout où l'on se rassemble</span></h2>
-  <div class="rail-w">
-  <div class="rail-nav"><button type="button" class="rp" aria-label="Vignette précédente" disabled>←</button><button type="button" class="rn" aria-label="Vignette suivante">→</button></div>
-  <ul class="uses" tabindex="0" aria-label="Où l’on nous croise, à faire défiler">
-    <li class="u-type u-night"><span class="u-big" aria-hidden="true">Tout le<br><em>bureau.</em></span><div class="u-in"><span class="u-n">01 / 03</span><h3>Entreprises</h3><p>Afterworks, séminaires, journées clients : un repas chaud qui rassemble vos équipes.</p><a href="traiteur-entreprise-geneve.html">Traiteur pour entreprises <span aria-hidden="true">→</span></a></div></li>
-    <li><img src="media/use-course.webp" alt="Le stand Pasta Mo' le soir de la Meyrin Run, des passants s'approchent" width="900" height="1200" loading="lazy" decoding="async"><div class="u-in"><span class="u-n">02 / 03</span><h3>Courses et sport</h3><p>La veille pour la pasta party, et le jour de la course à l'arrivée : une box chaude pour les coureurs et le public.</p><a href="pasta-party-course-a-pied.html">Pasta party pour courses <span aria-hidden="true">→</span></a></div></li>
-    <li class="u-type u-terra"><span class="u-big" aria-hidden="true">Tout le<br><em>village.</em></span><div class="u-in"><span class="u-n">03 / 03</span><h3>Fêtes de commune</h3><p>Fêtes de village, fêtes de ville, marchés : un stand autonome qui suit le rythme quand la file s'allonge.</p><a href="fetes-de-village.html">Fêtes de commune <span aria-hidden="true">→</span></a></div></li>
-      </ul>
-  <div class="rail-bar" aria-hidden="true"><i></i></div>
-  </div>
+  <ol class="stack" aria-label="Où l'on nous croise">
+    <li><img src="media/p/h-ent-m.webp" alt="Une box pesto Pasta Mo' tenue à la main" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">01</span><p class="st-big">Tout le<br><em>bureau.</em></p><h3>Entreprises</h3><p>Afterworks, séminaires, journées clients : un repas chaud qui rassemble vos équipes.</p><a href="traiteur-entreprise-geneve.html">Traiteur pour entreprises <span aria-hidden="true">→</span></a></div></li>
+    <li><img src="media/use-course.webp" alt="Le stand Pasta Mo' le soir de la Meyrin Run, des passants s'approchent" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">02</span><p class="st-big">Toute la<br><em>course.</em></p><h3>Courses et sport</h3><p>La veille pour la pasta party, et le jour de la course à l'arrivée : une box chaude pour les coureurs et le public.</p><a href="pasta-party-course-a-pied.html">Pasta party pour courses <span aria-hidden="true">→</span></a></div></li>
+    <li><img src="media/p/h-vil-m.webp" alt="Le stand Pasta Mo' monté, « Fait avec cœur, là pour rassembler » sur le comptoir" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">03</span><p class="st-big">Tout le<br><em>village.</em></p><h3>Fêtes de commune</h3><p>Fêtes de village, fêtes de ville, marchés : un stand autonome qui suit le rythme quand la file s'allonge.</p><a href="fetes-de-village.html">Fêtes de commune <span aria-hidden="true">→</span></a></div></li>
+  </ol>
   <div class="how fill" id="fill">
    <div class="fill-pin">
     <div class="fill-head"><p class="k">Comment ça se passe</p>
     <h2 class="rv"><span>De votre message au service</span></h2></div>
     <div class="fill-stage" aria-hidden="true">
-      <img src="media/box1.webp" alt="" loading="lazy">
-      <img src="media/box2.webp" alt="" loading="lazy">
       <img src="media/p/DSC08604.webp" alt="" loading="lazy">
-      <span class="fill-n"><b>1</b>/3</span>
+      <span class="fill-big"><b>1</b></span>
     </div>
     <ol class="fill-steps">
       <li class="on"><b>Vous nous écrivez.</b><span>Type d'événement, date, lieu, nombre de personnes.</span></li>
@@ -620,7 +643,6 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <section class="faq" aria-labelledby="faq-t"><h2 id="faq-t" class="rv"><span>Questions fréquentes</span></h2><details><summary>Pasta Mo', c'est quoi ?</summary><p>Un stand de street food italienne : des pasta box de pâtes fraîches d'artisan, avec trois sauces au choix, bolognaise halal, pesto et pomodoro. Sur vos événements en Suisse romande, et livrées le soir à Genève.</p></details><details><summary>Livrez-vous le soir ?</summary><p>Oui, à Genève, tous les jours, de 19h à 23h. On livre nous-mêmes, la box arrive chaude. Commande en ligne sur pastamo.ch, bouton « Commander ce soir ».</p></details><details><summary>Pour quels événements ?</summary><p>Entreprises (afterworks, séminaires, journées clients), courses et événements sportifs, fêtes de village et de ville, marchés, mariages et anniversaires. On vient avec notre stand et on sert sur place.</p></details><details><summary>Où vous déplacez-vous ?</summary><p>Dans toute la Suisse romande. Hors du canton de Genève, le déplacement est indiqué dans le devis.</p></details><details><summary>Comment demander un devis ?</summary><p>Avec le devis en ligne, par e-mail à ciao@pastamo.ch, par WhatsApp ou au 078 213 38 68. Indiquez le type d'événement, la date, le lieu et le nombre de personnes, dès 20 convives.</p></details><details><summary>Pouvez-vous vous installer chez nous ?</summary><p>Oui, à l'intérieur comme à l'extérieur. Avant l'événement, on fait le point avec vous sur l'emplacement, l'électricité et l'eau.</p></details><details><summary>Avez-vous des options végétariennes et halal ?</summary><p>La bolognaise est halal. La pomodoro est vegan. Le pesto est sans viande mais contient du fromage.</p></details><details><summary>Quels allergènes ?</summary><p>Pâtes : gluten. Pesto : lait, œufs et pignons. Bolognaise : céleri et lait. Desserts : voir leurs fiches. Demandez-nous en cas de doute.</p></details></section>
 <footer class="foot">
   <div class="dive" id="dive">
-    <div class="dive-ph" aria-hidden="true"><img id="diveimg" src="media/fork/f00.webp" alt="" loading="lazy"></div>
     <p class="slogan-big"><span class="w"><span>Fait</span></span> <span class="w"><span>avec</span></span> <span class="w"><span>cœur,</span></span><br><span class="w"><span>là</span></span> <span class="w"><span>pour</span></span> <span class="w"><span>rassembler.</span></span></p>
   </div>
   <nav class="contact" aria-label="Contact"><a href="tel:+41782133868">078 213 38 68</a><a href="mailto:ciao@pastamo.ch">ciao@pastamo.ch</a><a href="https://wa.me/41782133868">WhatsApp</a><a href="https://www.instagram.com/pastamo.ch/">Instagram @pastamo.ch</a><a href="https://g.page/r/Ccgf5DXPm4WgEAI/review">Laisser un avis Google</a></nav>
@@ -739,35 +761,36 @@ document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('s
 /* une box, trois sauces */
 const sc=document.getElementById('sauce');
 if(sc){const st=sc.querySelector('.sauce-stage'),ims=[...st.querySelectorAll('img')],tabs=[...sc.querySelectorAll('[role=tab]')],tx=[...sc.querySelectorAll('.sauce-txt>div')];let cur=0,z=1;
- const go=(n,ox,oy)=>{if(n===cur)return;sc.classList.add('used');const im=ims[n];
-  im.style.transition='none';im.classList.remove('on');im.style.setProperty('--x',ox);im.style.setProperty('--y',oy);im.style.zIndex=++z;void im.offsetWidth;im.style.transition='';
-  requestAnimationFrame(()=>im.classList.add('on'));
-  const old=ims[cur];setTimeout(()=>{if(ims[cur]!==old)old.classList.remove('on')},950);
+ const go=n=>{if(n===cur)return;sc.classList.add('used');const nw=ims[n],old=ims[cur],back=n<cur;
+  nw.style.transition='none';nw.className=back?'from-l':'';void nw.offsetWidth;nw.style.transition='';
+  old.className='out'+(back?' to-r':'');requestAnimationFrame(()=>{nw.className='on'});
   tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===n));tx.forEach((t,i)=>t.classList.toggle('on',i===n));cur=n};
- tabs.forEach((t,i)=>t.addEventListener('click',()=>{const a=st.getBoundingClientRect(),b=t.getBoundingClientRect();
-  const x=((b.left+b.width/2-a.left)/a.width*100).toFixed(1)+'%',y=(cl((b.top-a.top)/a.height,0,1.1)*100).toFixed(1)+'%';go(i,x,y)}));
- st.addEventListener('click',e=>{const a=st.getBoundingClientRect();go((cur+1)%3,((e.clientX-a.left)/a.width*100).toFixed(1)+'%',((e.clientY-a.top)/a.height*100).toFixed(1)+'%')});
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+ let sx=null;st.addEventListener('pointerdown',e=>{sx=e.clientX});
+ st.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;go(Math.abs(d)>30?(d<0?(cur+1)%3:(cur+2)%3):(cur+1)%3)});
+ st.style.touchAction='pan-y';
  tabs.forEach((t,i)=>t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:2))%3;tabs[n].focus();tabs[n].click()}}));
 }
 /* la box se remplit : 3 étapes */
 const fl=document.getElementById('fill');
-if(fl&&!rm){document.documentElement.classList.add('js-fill');const im=[...fl.querySelectorAll('.fill-stage img')],li=[...fl.querySelectorAll('.fill-steps li')],n=fl.querySelector('.fill-n b'),bar=fl.querySelector('.fill-bar i');let s0=0,tk=0;
+if(fl&&!rm){document.documentElement.classList.add('js-fill');const im=[...fl.querySelectorAll('.fill-stage img')],li=[...fl.querySelectorAll('.fill-steps li')],bar=fl.querySelector('.fill-bar i');let s0=0,tk=0;
  const up=()=>{tk=0;const r=fl.getBoundingClientRect(),run=r.height-innerHeight;if(r.top>innerHeight||r.bottom<0)return;const p=cl(-r.top/run),f=p*3;
-  im.forEach((m,i)=>{if(i){const t=cl((f-i+.25)/.5);m.style.clipPath=`inset(${((1-t)*100).toFixed(2)}% 0 0 0 round 0)`}});
-  const s=Math.min(2,Math.floor(f+.05));if(s!==s0){li[s0].classList.remove('on');li[s].classList.add('on');n.textContent=s+1;s0=s}
+  im[0].style.transform=`scale(${(1.18-.18*p).toFixed(4)})`;
+  const s=Math.min(2,Math.floor(f+.05));if(s!==s0){li[s0].classList.remove('on');li[s].classList.add('on');const B=fl.querySelector('.fill-big b');B.classList.add('go');B.textContent=s+1;void B.offsetWidth;B.classList.remove('go');s0=s}
   bar.style.transform=`scaleX(${p.toFixed(3)})`};
  addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(up))},{passive:true});addEventListener('resize',up);up();}
-else if(fl){fl.querySelectorAll('.fill-stage img+img').forEach(m=>m.style.clipPath='none');fl.querySelectorAll('.fill-steps li').forEach(l=>{l.classList.add('on');l.style.gridArea='auto'})}
-/* fin : la fourchette plonge, le slogan s'écrit */
+else if(fl){fl.querySelector('.fill-stage img').style.transform='none';fl.querySelector('.fill-big').style.display='none';fl.querySelectorAll('.fill-steps li').forEach(l=>{l.classList.add('on');l.style.gridArea='auto'})}
+/* où l'on se rassemble : cartes qui s'empilent */
+const stk=[...document.querySelectorAll('.stack li')];
+if(stk.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});stk.forEach(l=>io.observe(l));
+ if(!rm){let tk=0;const up=()=>{tk=0;stk.forEach((l,i)=>{const nx=stk[i+1];if(!nx){l.style.transform='';return}
+  const a=l.getBoundingClientRect(),b=nx.getBoundingClientRect(),t=cl(1-(b.top-a.top)/a.height);l.style.transform=`scale(${(1-.06*t).toFixed(4)})`;l.style.filter=`brightness(${(1-.35*t).toFixed(3)})`})};
+ addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(up))},{passive:true});up();}}
+/* fin : le slogan s'écrit */
 const dv=document.getElementById('dive');
-if(dv){const sl=dv.querySelector('.slogan-big'),fk=document.getElementById('diveimg');
- if(rm){fk.src='media/fork/f19.webp';sl.classList.add('in')}
- else{document.documentElement.classList.add('js-dive');let fi=0,tk=0,pre=false;
-  const up=()=>{tk=0;const r=dv.getBoundingClientRect(),vh=innerHeight;if(r.top>vh*1.6)return;
-   if(!pre){pre=true;for(let j=1;j<20;j++){const m=new Image();m.src=`media/fork/f${String(j).padStart(2,'0')}.webp`}}
-   const p=cl((vh-r.top)/(vh*.75));const k=Math.round(p*19);if(k!==fi){fi=k;fk.src=`media/fork/f${String(k).padStart(2,'0')}.webp`}
-   sl.classList.toggle('in',p>.8)};
-  addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(up))},{passive:true});up();}}
+if(dv){const sl=dv.querySelector('.slogan-big');
+ if(rm)sl.classList.add('in');
+ else{document.documentElement.classList.add('js-dive');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(sl)}}
 })();
 </script>
 </body>
