@@ -356,21 +356,24 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 
 
 .stack{list-style:none;display:grid;gap:14px;padding:18px 16px 0;margin:0}
-.stack li{position:sticky;top:calc(70px + var(--i,0)*12px);height:min(76svh,720px);border-radius:26px;overflow:hidden;background:var(--dark);color:var(--cream);isolation:isolate;transform-origin:50% 0;will-change:transform}
+.stack li{position:sticky;top:calc(70px + var(--i,0)*12px);height:min(78svh,740px);border-radius:26px;overflow:hidden;background:#1d1411;color:var(--cream);isolation:isolate;transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column}
+.stack li:nth-child(2){background:var(--terra-on)}
+.stack .st-ph{position:relative;flex:1;min-height:0;overflow:hidden}
 .stack li:nth-child(2){--i:1}.stack li:nth-child(3){--i:2}
-.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.08);transition:transform 1.2s var(--out)}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--out)}
 .stack li.in img{transform:none}
-.stack li::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,13,11,.35),rgba(18,13,11,0) 28%,rgba(18,13,11,.1) 45%,rgba(18,13,11,.88))}
-.st-in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.st-n{position:absolute;top:20px;left:22px;font:500 13px/1 var(--sans);letter-spacing:.02em;opacity:.85}
-.st-big{font:400 clamp(58px,17vw,150px)/.9 var(--serif);letter-spacing:-.015em;margin-bottom:10px}
+.stack .st-ph::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(18,13,11,.35))}
+.st-in{position:relative;padding:0 22px 22px;margin-top:-.55em;display:flex;flex-direction:column;gap:6px}
+.st-n{position:absolute;top:calc(-100% - 0px);display:none;left:22px;font:500 13px/1 var(--sans);letter-spacing:.02em;opacity:.85}
+.st-big{font:400 clamp(54px,15vw,140px)/.9 var(--serif);letter-spacing:-.015em;margin-bottom:8px;position:relative;z-index:2;text-shadow:0 2px 24px rgba(18,13,11,.35)}
 .st-big em{font-style:italic;color:#F6C9B2}
+.stack li:nth-child(2) .st-big em{color:var(--cream)}
 .stack h3{font:500 15px/1.2 var(--sans);letter-spacing:.02em;opacity:.9}
 .stack p:not(.st-big){color:rgba(244,237,227,.86);font-size:15.5px;line-height:1.45;max-width:34ch}
 .stack a{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--dark);font:500 15px/1 var(--sans);text-decoration:none;transition:background-color .25s var(--ease),color .25s var(--ease)}
 .stack a:active{transform:scale(.97)}
 @media (hover:hover){.stack a:hover{background:var(--terra-on);color:var(--cream)}}
-@media (min-width:900px){.stack{padding:28px 56px 0;gap:20px;max-width:1180px;margin-inline:auto;width:100%}.stack li{height:80svh}.st-in{padding:44px}.st-n{left:44px;top:40px}}
+@media (min-width:900px){.stack{padding:28px 56px 0;gap:20px;max-width:1180px;margin-inline:auto;width:100%}.stack li{height:78svh;flex-direction:row}.stack .st-ph{flex:0 0 56%}.stack .st-ph::after{display:none}.st-in{margin:0;padding:48px;justify-content:flex-end;flex:1}}
 @media (prefers-reduced-motion:reduce){.stack li{position:relative;top:auto;transform:none!important}.stack img{transform:none;transition:none}}
 
 .lzs{display:grid;gap:34px;padding:0 22px;margin-bottom:22px}
@@ -618,9 +621,9 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
   <p class="k">Où l'on nous croise</p>
   <h2 id="where-t" class="rv"><span>Partout où l'on se rassemble</span></h2>
   <ol class="stack" aria-label="Où l'on nous croise">
-    <li><img src="media/p/h-ent-m.webp" alt="Une box pesto Pasta Mo' tenue à la main" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">01</span><p class="st-big">Tout le<br><em>bureau.</em></p><h3>Entreprises</h3><p>Afterworks, séminaires, journées clients : un repas chaud qui rassemble vos équipes.</p><a href="traiteur-entreprise-geneve.html">Traiteur pour entreprises <span aria-hidden="true">→</span></a></div></li>
-    <li><img src="media/use-course.webp" alt="Le stand Pasta Mo' le soir de la Meyrin Run, des passants s'approchent" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">02</span><p class="st-big">Toute la<br><em>course.</em></p><h3>Courses et sport</h3><p>La veille pour la pasta party, et le jour de la course à l'arrivée : une box chaude pour les coureurs et le public.</p><a href="pasta-party-course-a-pied.html">Pasta party pour courses <span aria-hidden="true">→</span></a></div></li>
-    <li><img src="media/p/h-vil-m.webp" alt="Le stand Pasta Mo' monté, « Fait avec cœur, là pour rassembler » sur le comptoir" loading="lazy" decoding="async"><div class="st-in"><span class="st-n">03</span><p class="st-big">Tout le<br><em>village.</em></p><h3>Fêtes de commune</h3><p>Fêtes de village, fêtes de ville, marchés : un stand autonome qui suit le rythme quand la file s'allonge.</p><a href="fetes-de-village.html">Fêtes de commune <span aria-hidden="true">→</span></a></div></li>
+    <li><div class="st-ph"><img src="media/p/ccig-box.webp" alt="Une box bolognaise Pasta Mo' servie à la CCIG, devant le mur de la Chambre de commerce" style="object-position:50% 88%" loading="lazy" decoding="async"></div><div class="st-in"><span class="st-n">01</span><p class="st-big">Tout le<br><em>bureau.</em></p><h3>Entreprises</h3><p>Afterworks, séminaires, journées clients : un repas chaud qui rassemble vos équipes.</p><a href="traiteur-entreprise-geneve.html">Traiteur pour entreprises <span aria-hidden="true">→</span></a></div></li>
+    <li><div class="st-ph"><img src="media/use-course.webp" alt="Le stand Pasta Mo' le soir de la Meyrin Run, des passants s'approchent" loading="lazy" decoding="async"></div><div class="st-in"><span class="st-n">02</span><p class="st-big">Toute la<br><em>course.</em></p><h3>Courses et sport</h3><p>La veille pour la pasta party, et le jour de la course à l'arrivée : une box chaude pour les coureurs et le public.</p><a href="pasta-party-course-a-pied.html">Pasta party pour courses <span aria-hidden="true">→</span></a></div></li>
+    <li><div class="st-ph"><img src="media/p/h-vil-m.webp" alt="Le stand Pasta Mo' monté, « Fait avec cœur, là pour rassembler » sur le comptoir" loading="lazy" decoding="async"></div><div class="st-in"><span class="st-n">03</span><p class="st-big">Tout le<br><em>village.</em></p><h3>Fêtes de commune</h3><p>Fêtes de village, fêtes de ville, marchés : un stand autonome qui suit le rythme quand la file s'allonge.</p><a href="fetes-de-village.html">Fêtes de commune <span aria-hidden="true">→</span></a></div></li>
   </ol>
   <div class="how fill" id="fill">
    <div class="fill-pin">
